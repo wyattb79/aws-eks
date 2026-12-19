@@ -46,3 +46,18 @@ variable "cluster_name" {
   type = string
   description = "EKS cluster name"
 }
+
+variable "argo_image_version" {
+  type = string
+  description = "container image version for argocd"
+}
+
+variable "dex_image_version" {
+  type = string
+  description = "container image version for argocd"
+}
+
+variable "redis_image_version" {
+  type = string
+  description = "container image version for argocd"
+}

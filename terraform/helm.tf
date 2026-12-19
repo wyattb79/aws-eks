@@ -47,6 +47,9 @@ resource "helm_release" "argocd" {
   values = [
     templatefile("${path.module}/argo-values.yml", {
       account_id = data.aws_caller_identity.current.account_id
+      argo_image_version = var.argo_image_version
+      dex_image_version = var.dex_image_version
+      redis_image_version = var.redis_image_version
     })
   ]
 }

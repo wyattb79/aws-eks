@@ -81,6 +81,14 @@ resource "aws_vpc_security_group_ingress_rule" "allow_tls_from_cluster" {
   from_port = 443
 }
 
+resource "aws_vpc_security_group_ingress_rule" "allow_kubelet_from_cluster" {
+  security_group_id = aws_security_group.eks_nodegroup_sg.id
+  referenced_security_group_id = aws_security_group.eks_cluster_sg.id
+  ip_protocol = "tcp"
+  to_port = 10250
+  from_port = 10250
+}
+
 resource "aws_vpc_security_group_ingress_rule" "allow_ssh_from_jumpbox" {
   security_group_id = aws_security_group.eks_nodegroup_sg.id
   cidr_ipv4 = var.vpc_cidr
