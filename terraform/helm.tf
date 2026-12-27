@@ -22,6 +22,10 @@ provider "helm" {
   }
 }
 
+locals {
+  argocd_secret = jsondecode(data.aws_secretsmanager_secret_version.argocd_admin.secret_string)
+}
+
 resource "kubernetes_namespace_v1" "argocd" {
   metadata {
     name = var.argo_namespace
@@ -30,6 +34,10 @@ resource "kubernetes_namespace_v1" "argocd" {
   depends_on = [
     module.eks-cluster
   ]
+}
+
+data "aws_secretsmanager_secret_version" "argocd_admin" {
+  secret_id = var.argocd_secret_id
 }
 
 resource "helm_release" "argocd" {
@@ -50,6 +58,14 @@ resource "helm_release" "argocd" {
       argo_image_version = var.argo_image_version
       dex_image_version = var.dex_image_version
       redis_image_version = var.redis_image_version
+    }),
+    yamlencode({
+      configs = {
+        secret = {
+          argocdServerAdminPassword = bcrypt(local.argocd_secret["admin_password"])
+          argocdServerAdminPasswordMtime = data.aws_secretsmanager_secret_version.argocd_admin.created_date
+        }
+      }
     })
   ]
 }

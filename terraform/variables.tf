@@ -61,3 +61,13 @@ variable "redis_image_version" {
   type = string
   description = "container image version for argocd"
 }
+
+variable "gitlab_repo_url" {
+  type = string
+  description = "URL that argocd uses for gitops"
+}
+
+variable "argocd_secret_id" {
+  type = string
+  description = "secretsmanager ID of the admin password to pass into the argocd helm install"
+}

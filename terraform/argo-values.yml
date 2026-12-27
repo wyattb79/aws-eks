@@ -1,0 +1,21 @@
+global:
+  image:
+    repository: ${account_id}.dkr.ecr.us-east-1.amazonaws.com/argoproj/argocd
+    tag: ${argo_image_version}
+    imagePullPolicy: IfNotPresent
+
+dex:
+  image:
+    repository: ${account_id}.dkr.ecr.us-east-1.amazonaws.com/dexidp/dex
+    tag: ${dex_image_version}
+    imagePullPolicy: IfNotPresent
+
+redis:
+  image:
+    repository: ${account_id}.dkr.ecr.us-east-1.amazonaws.com/docker/library/redis
+    tag: ${redis_image_version}
+    imagePullPolicy: IfNotPresent
+
+server:
+  service:
+    type: ClusterIP
